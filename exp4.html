@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Volunteer Sign-Up</title>
+<style>
+    /* Reset some defaults */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    /* Navigation bar */
+    nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(90deg, #ff6f61, #ffcc70);
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 1000;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+    nav img {
+        height: 40px;
+        margin-right: 10px;
+    }
+    nav .logo-title {
+        display: flex;
+        align-items: center;
+        color: white;
+        font-size: 1.3em;
+        font-weight: bold;
+    }
+    nav ul {
+        list-style: none;
+        display: flex;
+    }
+    nav ul li {
+        margin-left: 20px;
+    }
+    nav ul li a {
+        text-decoration: none;
+        color: white;
+        font-weight: 500;
+        transition: 0.3s;
+        padding: 5px 10px;
+        border-radius: 6px;
+    }
+    nav ul li a:hover {
+        background: rgba(255,255,255,0.2);
+    }
+
+    /* Landing page background */
+    .landing {
+        height: 100vh;
+        background: url('data:image/png;base64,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') no-repeat center center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-top: 70px; /* avoid navbar overlap */
+    }
+
+    /* Login form */
+    .login-box {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        max-width: 350px;
+        width: 100%;
+        text-align: center;
+    }
+    .login-box h2 {
+        margin-bottom: 20px;
+        color: #ff6f61;
+    }
+    .login-box input {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        transition: 0.3s;
+        font-size: 1em;
+    }
+    .login-box input:focus {
+        border-color: #ff6f61;
+        outline: none;
+        box-shadow: 0 0 8px rgba(255,111,97,0.6);
+    }
+    .login-box button {
+        background: linear-gradient(90deg, #ff6f61, #ffcc70);
+        border: none;
+        padding: 12px;
+        color: white;
+        font-size: 1em;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+        width: 100%;
+        font-weight: bold;
+    }
+    .login-box button:hover {
+        background: linear-gradient(90deg, #ffcc70, #ff6f61);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 600px) {
+        nav ul {
+            display: none;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav>
+    <div class="logo-title">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/1200px-React-icon.svg.png" alt="Logo">
+        Event Volunteers
+    </div>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Landing Section -->
+<div class="landing">
+    <div class="login-box">
+        <h2>Volunteer Sign-Up</h2>
+        <form>
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="password" placeholder="Create Password" required>
+            <button type="submit">Sign Up</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
